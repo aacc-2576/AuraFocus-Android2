@@ -997,7 +997,8 @@
 
       const grandSec = state.subjects.reduce((acc, s, idx) => {
         return acc + (s.totalSec || 0) + (idx === state.subjectIndex ? state.pendingSec : 0);
-      }, 0);      const lines = [
+      }, 0);
+      const lines = [
         `【各科累计学习记录】`,
         `总累计时长：${fmtDurationCompact(grandSec)}`,
         ...state.subjects.map((s, idx) => {
