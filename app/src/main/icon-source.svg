@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#f8fff1"/></linearGradient>
+ <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f6b6"/><stop offset="1" stop-color="#b9e99a"/></linearGradient>
+</defs>
+<rect x="10" y="10" width="492" height="492" rx="105" fill="url(#bg)" stroke="#f5f1ec" stroke-width="5"/>
+<circle cx="256" cy="255" r="205" fill="none" stroke="url(#ring)" stroke-width="13" opacity=".85"/>
+<path d="M68 144l10 25 25 10-25 10-10 25-10-25-25-10 25-10zM438 72l10 25 25 10-25 10-10 25-10-25-25-10 25-10zM78 393l12 28 28 12-28 12-12 28-12-28-28-12 28-12z" fill="#c8efa9"/>
+<path d="M139 170L145 91Q149 68 171 82L224 132Z" fill="#ffe58b" stroke="#684638" stroke-width="11" stroke-linejoin="round"/>
+<path d="M287 133L354 81Q374 65 385 91L405 166Z" fill="#a8dc78" stroke="#684638" stroke-width="11" stroke-linejoin="round"/>
+<path d="M114 166Q256 89 397 165Q440 215 429 323Q417 426 257 432Q95 427 81 324Q68 219 114 166Z" fill="#fff" stroke="#684638" stroke-width="12" stroke-linejoin="round"/>
+<path d="M305 130Q348 91 374 111Q404 132 399 175Q382 211 344 205Q303 202 294 170Q289 145 305 130Z" fill="#b8e58b" stroke="#71894b" stroke-width="9"/>
+<g fill="#789b55"><circle cx="326" cy="144" r="7"/><circle cx="357" cy="126" r="7"/><circle cx="377" cy="158" r="7"/><circle cx="341" cy="178" r="7"/><circle cx="374" cy="187" r="6"/></g>
+<path d="M85 247Q117 209 187 207Q236 206 237 250Q238 294 193 305Q132 319 87 291Z" fill="#ffdf55" stroke="#684638" stroke-width="10"/>
+<circle cx="193" cy="258" r="12" fill="#684638"/>
+<circle cx="306" cy="258" r="12" fill="#684638"/>
+<path d="M247 294Q256 286 265 294Q265 307 256 311Q247 307 247 294Z" fill="#684638"/>
+<path d="M256 310Q251 327 232 320M256 310Q261 327 280 320" fill="none" stroke="#684638" stroke-width="8" stroke-linecap="round"/>
+<g fill="none" stroke="#684638" stroke-width="7" stroke-linecap="round"><path d="M176 319l-35-8M177 331l-38 4M177 343l-31 15M336 319l35-8M335 331l38 4M335 343l31 15"/></g>
+<path d="M130 396Q256 446 383 393Q379 452 318 466L320 494Q319 508 303 507L270 500Q258 496 260 481L263 462Q183 468 142 437Q127 425 130 396Z" fill="#a94f4b" stroke="#684638" stroke-width="10" stroke-linejoin="round"/>
+</svg>
