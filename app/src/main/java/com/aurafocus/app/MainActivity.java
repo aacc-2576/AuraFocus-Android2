@@ -59,9 +59,8 @@ public class MainActivity extends Activity {
 
         try {
             mark("onCreate entered");
-            mark("entering immersive mode");
-            enterImmersiveMode();
-
+            // Do not access WindowInsetsController here: the DecorView may not
+            // be attached yet on some Android builds.
             mark("creating WebView");
             webView = new WebView(this);
             webView.setBackgroundColor(0xFF1F3747);
@@ -126,6 +125,14 @@ public class MainActivity extends Activity {
             setContentView(webView);
             mark("loading local HTML");
             webView.loadUrl("file:///android_asset/index.html");
+
+            // Apply immersive mode only after the content view has been attached.
+            View decor = getWindow() != null ? getWindow().getDecorView() : null;
+            if (decor != null) {
+                decor.post(() -> {
+                    if (!isFinishing()) enterImmersiveMode();
+                });
+            }
         } catch (Throwable error) {
             showDiagnostic("AuraFocus startup failed",
                 error.getClass().getSimpleName() + ": " + error.getMessage());
@@ -156,15 +163,21 @@ public class MainActivity extends Activity {
 
     private void enterImmersiveMode() {
         Window window = getWindow();
-        if (android.os.Build.VERSION.SDK_INT >= 30) {
-            WindowInsetsController controller = window.getInsetsController();
+        if (window == null) return;
+
+        View decor = window.getDecorView();
+        if (decor == null) return;
+
+        if (android.os.Build.VERSION.SDK_INT >= 30 && decor.isAttachedToWindow()) {
+            WindowInsetsController controller = decor.getWindowInsetsController();
             if (controller != null) {
                 controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
                 controller.setSystemBarsBehavior(
                     WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             }
         } else {
-            window.getDecorView().setSystemUiVisibility(
+            // Safe fallback before attachment and on older Android versions.
+            decor.setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
